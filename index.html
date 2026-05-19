@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Little Dream</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 50px 0 30px 0;
+            background-color: transparent;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 48px;
+            font-weight: 800;
+            color: #478ecc; /* 요청하신 색상으로 변경 */
+            letter-spacing: -1px;
+        }
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        #viewport {
+            width: 1000px;
+            height: 650px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        #flipbook {
+            width: 900px;
+            height: 600px;
+        }
+
+        .page {
+            width: 450px;
+            height: 600px;
+            background-color: white;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* 표지용 단일 페이지 스타일 (필요 시) */
+        .hard {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>My Little Dream</h1>
+    <p>zine inspired by [John Goddard’s Life List]</p>
+</header>
+
+<div id="viewport">
+    <div id="flipbook">
+        <!-- 페이지 생성 -->
+    </div>
+</div>
+
+<script>
+    $(window).ready(function() {
+        const totalPages = 26;
+        const flipbook = $('#flipbook');
+
+        for (let i = 1; i <= totalPages; i++) {
+            const pageNum = String(i).padStart(2, '0');
+            const imgPath = `zine-${pageNum}.png`;
+            const page = $('<div class="page"></div>').css('background-image', `url(${imgPath})`);
+            
+            // 첫 페이지(표지)와 마지막 페이지는 hard 클래스 부여 가능
+            if (i === 1 || i === totalPages) {
+                page.addClass('hard');
+            }
+            
+            flipbook.append(page);
+        }
+
+        // 랜덤 시작 페이지 결정
+        // 짝수가 왼쪽으로 오게 (2-3, 4-5...) 하려면 시작 페이지를 짝수로 잡아야 합니다.
+        // 후보: 8, 10, 12, 14, 16, 18, 20, 22 (각각 8-9, 10-11 등의 쌍을 보여줌)
+        const randomCandidates = [8, 10, 12, 14, 16, 18, 20, 22];
+        const startPage = randomCandidates[Math.floor(Math.random() * randomCandidates.length)];
+
+        flipbook.turn({
+            width: 900,
+            height: 600,
+            autoCenter: true,
+            display: 'double', 
+            acceleration: true,
+            gradients: true,
+            elevation: 50,
+            page: startPage // 무작위로 선택된 짝수 페이지부터 시작
+        });
+    });
+</script>
+
+</body>
+</html>
